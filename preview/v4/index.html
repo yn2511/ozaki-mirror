@@ -6,14 +6,14 @@
 <title>황혼 너머의 별을 쫓아</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&family=Yomogi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&family=Yomogi&display=swap">
 <style>
 :root{
   --bg:#1a1512; --ink:#f2e9d6; --ink2:#d0c5ae; --ink3:#a89a84;
   --rule:rgba(242,233,214,.22); --rule-soft:rgba(242,233,214,.09); --gold:#dcc08c;
   --paper:#efe4cd; --paper-ink:#4a3f31;
   --serif:"Noto Serif KR","Noto Serif JP",Georgia,serif;
-  --mono:"Courier New",ui-monospace,Menlo,"Noto Sans KR",monospace;
+  --mono:"Noto Sans KR","Courier New",ui-monospace,Menlo,monospace;
   --hand:"Nanum Pen Script","Caveat","Yomogi",cursive;
 }
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--seri
 .cap{margin:0 0 26px;font-size:21px;color:#c9b78f;transform:rotate(-.6deg);display:inline-block}
 h1{font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.5;letter-spacing:.06em;margin:0}
 .sub{margin:16px 0 0;font-size:10.5px;letter-spacing:.34em;color:var(--ink3)}
-.langs{margin:30px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink3)}
+.langs{margin:30px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink3)}
 .langs a{color:var(--ink3);text-decoration:none;margin:0 12px}
 .langs a.on{color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:2px}
 
@@ -67,24 +67,27 @@ h1{font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.5;letter-spacing
 
 /* index */
 .cols{display:grid;grid-template-columns:1.35fr .65fr;gap:64px;margin:74px 0 0}
+.list-label{margin:0 0 10px;font-size:19px;color:#c9b78f;letter-spacing:.02em}
 .index{list-style:none;margin:0;padding:0}
-.index li{animation:flow .9s cubic-bezier(.2,.7,.2,1) both;display:grid;grid-template-columns:30px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule-soft)}
+.index li{animation:flow .9s cubic-bezier(.2,.7,.2,1) both;display:grid;grid-template-columns:30px 1fr;gap:6px 14px;padding:20px 0;border-bottom:1px solid var(--rule-soft)}
 .index li:nth-child(1){animation-delay:.72s}
 .index li:nth-child(2){animation-delay:.84s}
 .index li:nth-child(3){animation-delay:.96s}
 .index li:nth-child(4){animation-delay:1.08s}
-.index .no{font-family:var(--mono);font-size:10px;color:var(--ink3);padding-top:5px}
-.index a{color:var(--ink);text-decoration:none;font-size:17.5px;line-height:1.7}
+.index .no{font-family:var(--mono);font-size:11px;color:var(--ink3);padding-top:5px}
+.index a{color:var(--ink);text-decoration:none;font-size:20px;line-height:1.6}
 .index a:hover{color:var(--gold)}
-.index .date{grid-column:2;font-family:var(--mono);font-size:9.5px;color:var(--ink3);margin-top:3px}
+.index .cat{grid-column:2;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-top:4px}
+.index .date{grid-column:2;font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-top:6px}
+.index .dek{grid-column:2;margin:8px 0 0;font-size:14.5px;line-height:1.8;color:var(--ink2)}
 .side{border-left:1px solid var(--rule-soft);padding-left:34px}
-.side h2{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.28em;color:var(--ink3);margin:0 0 16px}
+.side h2{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.28em;color:var(--ink3);margin:0 0 16px}
 .side p{font-size:14.5px;line-height:2;color:var(--ink2);margin:0 0 1em}
-.side .mono{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink3)}
+.side .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink3)}
 footer{margin-top:92px;border-top:1px solid var(--rule);padding:26px 0 72px;text-align:center;
   font-size:12.5px;color:var(--ink3)}
 footer p{margin:0 0 6px}
-footer .mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em}
+footer .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em}
 
 /* motion enters, then comes to rest. nothing loops. */
 @keyframes settle{
@@ -172,12 +175,23 @@ footer .mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em}
   </section>
 
   <div class="cols">
+    <div class="list-col">
+    <p class="list-label hand">최근 글 · RECENT</p>
     <ol class="index">
-      <li><span class="no">04</span><a href="#">[공연 기록] 1985년 12월 26일 니가타, 오자키 유타카가 앙코르를 의논한 날</a><span class="date">2026. 12. 26.</span></li>
-      <li><span class="no">03</span><a href="#">[노래 읽기 9부] 오자키 유타카 「Freeze Moon」: 종이 조각에서 서른세 분의 앙코르까지</a><span class="date">2026. 12. 15.</span></li>
-      <li><span class="no">02</span><a href="#">[앨범 읽기 1부] 오자키 유타카 『열일곱의 지도』: 작은 출발에서 300만 장까지 (1983)</a><span class="date">2026. 11. 15.</span></li>
-      <li><span class="no">01</span><a href="#">[오자키 유타카 일대기 1부] 소년, 별을 보다: 데뷔까지 (1965–1982)</a><span class="date">2026. 11. 14.</span></li>
+      <li><span class="no">04</span><a href="#">니가타, 앙코르를 의논한 날</a><span class="cat">공연 기록</span>
+          <p class="dek">[공연 기록] 1985년 12월 26일, 오자키 유타카가 앙코르를 의논한 밤</p>
+          <span class="date">2026. 12. 26.</span></li>
+      <li><span class="no">03</span><a href="#">「Freeze Moon」, 서른세 분의 앙코르까지</a><span class="cat">노래 읽기</span>
+          <p class="dek">[노래 읽기 9부] 종이 조각 한 장에서 서른세 분의 앙코르까지</p>
+          <span class="date">2026. 12. 15.</span></li>
+      <li><span class="no">02</span><a href="#">『열일곱의 지도』, 300만 장까지</a><span class="cat">앨범 읽기</span>
+          <p class="dek">[앨범 읽기 1부] 1983년, 작은 출발에서 300만 장까지</p>
+          <span class="date">2026. 11. 15.</span></li>
+      <li><span class="no">01</span><a href="#">소년, 별을 보다</a><span class="cat">일대기</span>
+          <p class="dek">[일대기 1부] 데뷔까지 (1965–1982)</p>
+          <span class="date">2026. 11. 14.</span></li>
     </ol>
+    </div>
     <aside class="side">
       <h2>이 기록에 대하여</h2>
       <p>노래와 공연, 그가 남긴 말과 책을 한 자리씩 읽어 나간다. 확인한 사실과 확인하지 못한 것을 나눠 적고, 출처를 남긴다.</p>
