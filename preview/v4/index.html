@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>황혼 너머의 별을 쫓아</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&family=Yomogi&display=swap">
+
 <style>
 :root{
   --bg:#1a1512; --ink:#f2e9d6; --ink2:#d0c5ae; --ink3:#a89a84;
@@ -131,64 +133,65 @@ footer .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em}
   .side{border-left:0;padding-left:0;border-top:1px solid var(--rule-soft);padding-top:26px}
 }
 
+/* ---- handwriting slots: her own scans drop in as images, font is the fallback ---- */
+.hand-slot{position:relative;display:inline-block;line-height:1}
+.hand-slot.block{display:block}
+.hand-slot .hw{display:block;width:100%;height:auto}
+.hand-slot .fbtxt{display:none}
+.hand-slot.fb .hw{display:none}
+.hand-slot.fb .fbtxt{display:inline-block}
+.cap-slot{height:34px}
+.cap-slot .hw{height:34px;width:auto}
+.quote-slot .hw{max-width:100%}
+.arrow-slot{width:58px;height:48px}
+.arrow-slot .hw{width:58px;height:48px}
+.polaroid .cap-slot{height:26px;margin:0 auto}
+.polaroid .cap-slot .hw{height:26px;width:auto;margin:0 auto}
+.index li{grid-template-columns:1fr}
+.index .cat,.index .date,.index .dek{grid-column:1}
+.quote .hand-slot.fb .fbtxt{display:block;font-size:clamp(26px,2.9vw,34px);line-height:1.38;color:#e9dcc0}
+.quote .hand-slot .hw{max-width:100%}
+.polaroid .cap-slot.fb .fbtxt{font-size:19px;line-height:1.15;color:var(--paper-ink)}
+.list-label{font-family:var(--hand);font-size:19px;color:#c9b78f}
+.index .dek{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"></div>
-
 <div class="wrap">
   <header class="mast">
-    <p class="cap hand">기록 004 · 2026. 12. 27.</p>
     <h1>황혼 너머의 별을 쫓아</h1>
     <p class="sub">黄昏の向こうの星を追って</p>
-    <nav class="langs"><a class="on" href="#">한국어</a><a href="#">English</a><a href="#">日本語</a></nav>
+    <nav class="langs"><a class="on" href="./index.html">한국어</a><a href="./en/index.html">English</a><a href="./ja/index.html">日本語</a></nav>
   </header>
 
   <p class="lede"><span class="drop">그</span>의 이야기를 더 이상 찾을 수가 없어, 내가 쓰기로 했다.</p>
 
   <section class="wall">
-    <div class="quote">
-      <p class="hand">“무대에 서면<br>전부 사라지고<br>자기만 남는다”</p>
-      <svg class="arrow" viewBox="0 0 70 56" aria-hidden="true">
-        <path d="M60 4 C 52 20, 38 34, 16 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M30 34 L14 45 L32 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-
-    <figure class="polaroid p1">
-      <img src="../img/bio.jpg" alt="오자키 유타카의 초상">
-      <figcaption class="hand">일대기</figcaption>
-    </figure>
-    <figure class="polaroid p2">
-      <img src="../img/album.jpg" alt="담벼락에 걸터앉은 오자키 유타카">
-      <figcaption class="hand">앨범 읽기</figcaption>
-    </figure>
-    <figure class="polaroid p3">
-      <img src="../img/song.jpg" alt="마이크를 쥐고 노래하는 오자키 유타카">
-      <figcaption class="hand">노래 읽기</figcaption>
-    </figure>
-    <figure class="polaroid p4">
-      <img src="../img/live.jpg" alt="무대에서 기타를 치는 오자키 유타카">
-      <figcaption class="hand">공연 기록</figcaption>
-    </figure>
+    <div class="quote"><span class="hand-slot quote-slot hand" data-slot="quote"><img class="hw" src="./hand/quote.png" alt="" onerror="this.parentNode.classList.add('fb')"><span class="hand fbtxt">“무대에 서면<br>전부 사라지고<br>자기만 남는다”</span></span><span class="hand-slot arrow-slot" data-slot="arrow"><img class="hw" src="./hand/arrow.png" alt="" onerror="this.parentNode.classList.add('fb')"><svg class="fbtxt arrow" viewBox="0 0 70 56" aria-hidden="true"><path d="M60 4 C 52 20, 38 34, 16 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M30 34 L14 45 L32 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <figure class="polaroid p1"><img src="../img/bio.jpg" alt="portrait of Yutaka Ozaki"><figcaption><span class="hand-slot cap hand-slot block" data-slot="p1-cap"><img class="hw" src="./hand/p1-cap.png" alt="" onerror="this.parentNode.classList.add('fb')"><span class="hand fbtxt">일대기</span></span></figcaption></figure>
+    <figure class="polaroid p2"><img src="../img/album.jpg" alt="Yutaka Ozaki sitting on a wall"><figcaption><span class="hand-slot cap hand-slot block" data-slot="p2-cap"><img class="hw" src="./hand/p2-cap.png" alt="" onerror="this.parentNode.classList.add('fb')"><span class="hand fbtxt">앨범 읽기</span></span></figcaption></figure>
+    <figure class="polaroid p3"><img src="../img/song.jpg" alt="Yutaka Ozaki singing"><figcaption><span class="hand-slot cap hand-slot block" data-slot="p3-cap"><img class="hw" src="./hand/p3-cap.png" alt="" onerror="this.parentNode.classList.add('fb')"><span class="hand fbtxt">노래 읽기</span></span></figcaption></figure>
+    <figure class="polaroid p4"><img src="../img/live.jpg" alt="Yutaka Ozaki on stage"><figcaption><span class="hand-slot cap hand-slot block" data-slot="p4-cap"><img class="hw" src="./hand/p4-cap.png" alt="" onerror="this.parentNode.classList.add('fb')"><span class="hand fbtxt">공연 기록</span></span></figcaption></figure>
   </section>
 
   <div class="cols">
     <div class="list-col">
     <p class="list-label hand">최근 글 · RECENT</p>
     <ol class="index">
-      <li><span class="no">04</span><a href="#">니가타, 앙코르를 의논한 날</a><span class="cat">공연 기록</span>
-          <p class="dek">[공연 기록] 1985년 12월 26일, 오자키 유타카가 앙코르를 의논한 밤</p>
+      <li><a href="./ko/concert-1985-12-26.html">1985년 12월 26일 니가타, 오자키 유타카가 앙코르를 의논한 날</a><span class="cat">공연 기록</span>
+          <p class="dek">막이 오르기 전, 오자키는 「Freeze Moon」 다음에 「I LOVE YOU」와 「シェリー」를 붙여 부르는 순서를 이야기했다고 한다. 두 곡을 어떻게 이어 갈지, 그 뒤에 혼자 다시 나선다면 어쿠스틱 기타 한 대에 어떤 소리와 조명이 어울릴지. 훗날 팬 블로그에 남은 이야기다. 그날 객석에서 들은 곡을 차례로 적은 기</p>
           <span class="date">2026. 12. 26.</span></li>
-      <li><span class="no">03</span><a href="#">「Freeze Moon」, 서른세 분의 앙코르까지</a><span class="cat">노래 읽기</span>
-          <p class="dek">[노래 읽기 9부] 종이 조각 한 장에서 서른세 분의 앙코르까지</p>
+      <li><a href="./ko/freeze-moon.html">오자키 유타카 「Freeze Moon」: 종이 조각에서 서른세 분의 앙코르까지</a><span class="cat">노래 읽기 9부</span>
+          <p class="dek">「Freeze Moon」은 오자키 유타카의 세 번째 앨범 『부서진 문에서(壊れた扉から)』(1985)의 B면 첫 곡이다. 음반에 실리기 전에 먼저 무대에서 불리기 시작했고, 무대에서 부를수록 길고 커진 곡이다. 어제 올린 앨범 읽기 11부는 1998년에 나온 오사카 구장 라이브 음반이 이 곡에서 끝난다는 이야기로 닫았다.</p>
           <span class="date">2026. 12. 15.</span></li>
-      <li><span class="no">02</span><a href="#">『열일곱의 지도』, 300만 장까지</a><span class="cat">앨범 읽기</span>
-          <p class="dek">[앨범 읽기 1부] 1983년, 작은 출발에서 300만 장까지</p>
+      <li><a href="./ko/album-1.html">오자키 유타카 『열일곱의 지도』: 작은 출발에서 300만 장까지 (1983)</a><span class="cat">앨범 읽기 1부</span>
+          <p class="dek">오자키 유타카의 첫 앨범 『열일곱의 지도(十七歳の地図)』는 1983년 12월 1일, CBS 소니에서 나왔다. 프로듀서는 스도 아키라(須藤晃), 작사·작곡은 전곡 오자키 본인. 이 글은 그 앨범을 한 장의 작품으로 읽는 기록이다. 먼저 앨범이 만들어진 자리를 살피고, 그다음 열 곡의 배열을 따라간다. 각 곡마다 가사의 일부</p>
           <span class="date">2026. 11. 15.</span></li>
-      <li><span class="no">01</span><a href="#">소년, 별을 보다</a><span class="cat">일대기</span>
-          <p class="dek">[일대기 1부] 데뷔까지 (1965–1982)</p>
+      <li><a href="./ko/biography-1.html">소년, 별을 보다: 데뷔까지 (1965–1982)</a><span class="cat">일대기</span>
+          <p class="dek">1976년, 사이타마현 아사카시. 열한 살이 되던 해의 가을, 소년은 아침마다 학교 가는 시늉을 하고 집을 나섰다. 그리고 한 시간쯤 뒤, 조용히 돌아왔다.도쿄에서 전학 온, 잘생기고 노래 잘하는 아이는 질투의 대상이었다. 학교에 간 날보다 가지 않은 날이 많아진 건 그즈음부터다. 그 시간, 소년의 곁에는 기타 한 대가</p>
           <span class="date">2026. 11. 14.</span></li>
     </ol>
     </div>
