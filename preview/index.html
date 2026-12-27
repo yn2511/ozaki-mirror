@@ -3,102 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>황혼 너머의 별을 쫓아 — 시안</title>
+<title>황혼 너머의 별을 쫓아</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400&display=swap">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400&family=Noto+Serif+JP:wght@300&display=swap">
+<style>
+:root{--bg:#141110;--ink:#f0e7d4;--ink2:#b3a693}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR","Noto Serif JP",Georgia,serif;
+  font-weight:300;display:grid;place-items:center;text-align:center;padding:24px;
+  background-image:radial-gradient(120% 70% at 50% -10%, rgba(226,198,148,.10), rgba(226,198,148,0) 60%)}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.17;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='.2'/%3E%3C/svg%3E")}
+.box{max-width:34em}
+h1{font-weight:400;font-size:clamp(24px,5.2vw,34px);line-height:1.6;letter-spacing:.06em;margin:0}
+.rule{width:34px;height:1px;background:rgba(240,231,212,.28);margin:26px auto}
+p{margin:0;font-size:13px;letter-spacing:.22em;color:var(--ink2)}
+</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-
-<div class="wrap">
-
-  <header class="topbar">
-    <span class="stamp-line">기록 004</span>
-    <span class="tb-date">2026. 12. 27.</span>
-    <nav class="langs">
-      <a class="on" href="#">한국어</a>
-      <a href="#">English</a>
-      <a href="#">日本語</a>
-    </nav>
-  </header>
-
-  <section class="title-block">
-    <h1>황혼 너머의<br>별을 쫓아</h1>
-    <p class="sub">黄昏の向こうの星を追って</p>
-  </section>
-
-  <p class="lede"><span class="drop">그</span>의 이야기를 더 이상 찾을 수가 없어, 내가 쓰기로 했다.</p>
-
-  <section class="block">
-    <h2 class="label"><span>갈래</span><i></i></h2>
-    <div class="cats">
-      <a class="card c1" href="#">
-        <img class="ph" src="./img/bio.jpg" alt="오자키 유타카의 초상, 1980년대">
-        <strong>일대기</strong>
-        <i class="meta">1965—1992 · 6부</i>
-      </a>
-      <a class="card c2" href="#">
-        <img class="ph" src="./img/album.jpg" alt="담벼락에 걸터앉은 오자키 유타카">
-        <strong>앨범 읽기</strong>
-        <i class="meta">여섯 장의 정규 음반</i>
-      </a>
-      <a class="card c3" href="#">
-        <img class="ph" src="./img/song.jpg" alt="마이크를 쥐고 노래하는 오자키 유타카">
-        <strong>노래 읽기</strong>
-        <i class="meta">한 곡씩, 그 자리에서</i>
-      </a>
-      <a class="card c4" href="#">
-        <img class="ph" src="./img/live.jpg" alt="무대에서 기타를 치는 오자키 유타카">
-        <strong>공연 기록</strong>
-        <i class="meta">무대에 남은 날들</i>
-      </a>
-    </div>
-  </section>
-
-  <section class="block recent">
-    <h2 class="label"><span>최근 글</span><i></i></h2>
-    <ol class="index">
-      <li>
-        <span class="no">04</span>
-        <a href="#">[공연 기록] 1985년 12월 26일 니가타, 오자키 유타카가 앙코르를 의논한 날</a>
-        <span class="date">2026. 12. 26.</span>
-      </li>
-      <li>
-        <span class="no">03</span>
-        <a href="#">[노래 읽기 9부] 오자키 유타카 「Freeze Moon」: 종이 조각에서 서른세 분의 앙코르까지</a>
-        <span class="date">2026. 12. 15.</span>
-      </li>
-      <li>
-        <span class="no">02</span>
-        <a href="#">[앨범 읽기 1부] 오자키 유타카 『열일곱의 지도』: 작은 출발에서 300만 장까지 (1983)</a>
-        <span class="date">2026. 11. 15.</span>
-      </li>
-      <li>
-        <span class="no">01</span>
-        <a href="#">[오자키 유타카 일대기 1부] 소년, 별을 보다: 데뷔까지 (1965–1982)</a>
-        <span class="date">2026. 11. 14.</span>
-      </li>
-    </ol>
-  </section>
-
-  <section class="plate">
-    <figure>
-      <img src="./img/hero.jpg" alt="웃고 있는 오자키 유타카">
-      <figcaption>사진: 원문 글의 출처 표기 그대로 · 미러 저장본</figcaption>
-    </figure>
-    <div class="plate-text">
-      <span class="stamp">1983<br>1992</span>
-      <p>노래와 공연, 그가 남긴 말과 책을 한 자리씩 읽어 나간다. 확인한 사실과 확인하지 못한 것을 나눠 적고, 출처를 남긴다.</p>
-      <p class="mono">읽는 순서 · 일대기 1부 → 노래 → 앨범 → 공연</p>
-    </div>
-  </section>
-
-  <footer>
-    <p>이 사이트는 ozakiyutaka.tistory.com의 글 가운데 몇 편을 옮긴 시험판입니다.</p>
-    <p class="mono">무단 복제·전재·2차 가공 금지 · © All rights reserved</p>
-  </footer>
+<div class="box">
+  <h1>황혼 너머의 별을 쫓아</h1>
+  <div class="rule"></div>
+  <p>단장 중</p>
 </div>
 </body>
 </html>
